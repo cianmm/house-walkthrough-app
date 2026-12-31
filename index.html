@@ -31,7 +31,7 @@ h1{font-size:21px;line-height:1.15;margin:0 0 12px;font-weight:700;text-wrap:bal
 body[data-mode=doll] .walk,body[data-mode=walk] .doll{display:none!important}
 .stick{position:absolute;width:var(--k);height:var(--k);--k:120px;bottom:calc(80px + env(safe-area-inset-bottom,0px));border-radius:50%;background:rgba(255,255,255,.34);border:2px solid rgba(255,255,255,.9);touch-action:none}#stick{left:calc(18px + env(safe-area-inset-left,0px))}#stick2{right:calc(18px + env(safe-area-inset-right,0px))}.stick::before{content:'';position:absolute;inset:-22px;border-radius:50%}
 .stick span{position:absolute;inset:calc(var(--k)*.3);border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3);display:grid;place-items:center;color:var(--soft)}.stick svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#loading{position:absolute;inset:0;background:#f1f0ec;display:grid;place-content:center;justify-items:start;padding:24px;z-index:9;gap:10px}#loading strong{font-size:32px;line-height:1.05;max-width:11em}#loading div{width:240px;height:4px;background:#d8d5cd}#bar{display:block;height:100%;width:15%;background:var(--ink)}
+#loading{position:absolute;inset:0;background:#f1f0ec;display:grid;place-content:center;justify-items:start;padding:24px;z-index:9;gap:10px}#loading strong{font-size:32px;line-height:1.05;max-width:11em}#loading div{width:240px;height:4px;background:#d8d5cd}#loading.back{background:#f1f0ec center/cover no-repeat;place-content:end center;padding:0 0 calc(26px + env(safe-area-inset-bottom,0px))}#loading.back strong{display:none}#loading.back span#loadmsg{justify-self:center;background:rgba(255,255,255,.9);border-radius:6px;padding:6px 12px}#loading.back small{background:#fff}#bar{display:block;height:100%;width:15%;background:var(--ink)}
 @media(pointer:coarse){.stick{display:block}#lock,#help{display:none!important}button{min-height:44px}}
 @media(max-width:1080px){#top{left:auto;right:16px;transform:none}#right{top:76px;max-height:calc(100% - 160px);width:240px}#mapbox{width:150px;align-self:end}#help{display:none}}
 /* phones and small tablets: the view fills the screen, and each panel is a sheet over part of it */
@@ -77,7 +77,7 @@ body.bare #top{background:none;box-shadow:none;pointer-events:none}body.bare #to
 @media (display-mode:standalone),(display-mode:fullscreen){html{height:100vh;overflow:visible}body.hand{position:absolute;inset:0 0 auto;height:100vh;contain:paint}}
 body.bare #share{opacity:0!important;visibility:hidden}
 #toast{position:absolute;z-index:30;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));background:rgba(38,37,35,.92);color:#fff;border-radius:8px;padding:10px 16px;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#toast.on{opacity:1;visibility:visible}
-</style><link rel="modulepreload" href="app.js?v=2503f1bdb8"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="modulepreload" href="app.js?v=7037a140b1"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body data-mode="doll">
 <canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
 <button id="panelbtn" type="button" aria-expanded="false">Options</button>
@@ -137,5 +137,7 @@ window.tooOld = function () {
 window.addEventListener('error', function (e) { if (!window.__house && e.message && /SyntaxError/.test(e.message)) tooOld(); });
 </script><script nomodule>tooOld()</script>
 <div id="loading"><strong>House redesign walkthrough</strong><span id="loadmsg">Building the house</span><div><span id="bar"></span></div><small id="loadwhy" style="color:#6b675f;overflow-wrap:anywhere"></small></div>
-<script type="module" src="app.js?v=2503f1bdb8"></script>
+<script>// the view you left is on show at once, while the real one is made ready behind it
+try{var q=JSON.parse(localStorage.getItem("house-last"));if(q&&!location.hash&&(q.a<1)===(innerWidth<innerHeight)){var l=document.getElementById("loading");l.style.backgroundImage="url("+q.i+")";l.className="back"}}catch(e){}</script>
+<script type="module" src="app.js?v=7037a140b1"></script>
 <script>'serviceWorker' in navigator && addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }))</script></body></html>
