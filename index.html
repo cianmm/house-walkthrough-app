@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>House redesign walkthrough</title>
-<meta name="claude:search" content="A 3D model of a split-level brick house that people can look down into like a doll's house or walk around in first person. It switches between the house as it is now and a redesign, where building changes such as an arch, a knocked-through wall, a dormer or a basement with two offices, a gym and a plant room are turned on and off room by room, with Japanese and Scandinavian inspired furniture, room layouts, colour palettes, kitchen floor tiles, bathroom wall tiles, artwork, light switches in each room, real sunlight and shadows for any time and date, and clear, cloudy, overcast, rainy or windy weather. Like The Sims build mode or an interactive show home tour.">
+<meta name="claude:search" content="A 3D model of a split-level brick house that people can look down into like a doll's house or walk around in first person. It switches between the house as it is now and a redesign, where building changes such as an arch, a knocked-through wall, a dormer or a basement with two offices, a gym and a plant room are turned on and off room by room, with Japanese and Scandinavian inspired furniture, room layouts, colour palettes, kitchen floor tiles, bathroom wall tiles, artwork, light switches in each room, real sunlight and shadows for any time and date, and clear, cloudy, overcast or rainy weather. Like The Sims build mode or an interactive show home tour.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
@@ -77,7 +77,7 @@ body.bare #top{background:none;box-shadow:none;pointer-events:none}body.bare #to
 @media (display-mode:standalone),(display-mode:fullscreen){html{height:100vh;overflow:visible}body.hand{position:absolute;inset:0 0 auto;height:100vh;contain:paint}}
 body.bare #share{opacity:0!important;visibility:hidden}
 #toast{position:absolute;z-index:30;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));background:rgba(38,37,35,.92);color:#fff;border-radius:8px;padding:10px 16px;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#toast.on{opacity:1;visibility:visible}
-</style><link rel="modulepreload" href="app.js?v=47f36f7eeb"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="modulepreload" href="app.js?v=e4f02170fd"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body data-mode="doll">
 <canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
 <button id="panelbtn" type="button" aria-expanded="false">Options</button>
@@ -101,7 +101,6 @@ body.bare #share{opacity:0!important;visibility:hidden}
     <div class="seg quick" id="times"><button type="button" data-at="up">Sunrise</button><button type="button" data-at="mid">Midday</button><button type="button" data-at="down">Sunset</button><button type="button" data-at="night">Night</button></div>
     <div class="lv"><div class="label">Sky</div><button type="button" class="tag" id="livesky"></button></div><div class="seg" id="skyset"></div>
     <div class="wrow" id="rainrow"><b>Rain</b><input type="range" id="raink" min="5" max="100" step="5" aria-label="How heavy the rain is"><button type="button" class="tag" id="liverain"></button><button type="button" role="switch" class="sw" id="rainsw" aria-checked="false" aria-label="Rain"><i></i></button></div>
-    <div class="wrow" id="windrow"><b>Wind</b><input type="range" id="windk" min="5" max="100" step="5" aria-label="How strong the wind is"><button type="button" class="tag" id="livewind"></button><button type="button" role="switch" class="sw" id="windsw" aria-checked="false" aria-label="Wind"><i></i></button></div>
     <button type="button" id="current" aria-pressed="false">Match Dublin’s weather now</button><p id="wxmsg" role="status"></p>
     <div class="lv"><label class="label" for="date">Date</label><input type="date" id="date"><button type="button" class="tag" id="livedate"></button></div>
     <div class="seg quick" id="days"><button type="button" data-day="03-20">Spring</button><button type="button" data-day="06-21">Midsummer</button><button type="button" data-day="12-21">Midwinter</button></div>
@@ -179,5 +178,5 @@ try{var q=JSON.parse(localStorage.getItem("house-last"));if(q&&!location.hash&&(
   var on = /[?&]speed/.test(location.search); try { on = on || localStorage.getItem(KEY); } catch (x) { } if (on) show(true);
 })();
 </script>
-<script type="module" src="app.js?v=47f36f7eeb"></script>
+<script type="module" src="app.js?v=e4f02170fd"></script>
 <script>'serviceWorker' in navigator && addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }))</script></body></html>
