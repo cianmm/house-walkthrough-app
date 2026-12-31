@@ -77,7 +77,7 @@ body.bare #top{background:none;box-shadow:none;pointer-events:none}body.bare #to
 @media (display-mode:standalone),(display-mode:fullscreen){html{height:100vh;overflow:visible}body.hand{position:absolute;inset:0 0 auto;height:100vh;contain:paint}}
 body.bare #share{opacity:0!important;visibility:hidden}
 #toast{position:absolute;z-index:30;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));background:rgba(38,37,35,.92);color:#fff;border-radius:8px;padding:10px 16px;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#toast.on{opacity:1;visibility:visible}
-</style><link rel="modulepreload" href="app.js?v=76d5acb9ea"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="modulepreload" href="app.js?v=47f36f7eeb"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body data-mode="doll">
 <canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
 <button id="panelbtn" type="button" aria-expanded="false">Options</button>
@@ -149,12 +149,25 @@ try{var q=JSON.parse(localStorage.getItem("house-last"));if(q&&!location.hash&&(
   function text() {
     var s = document.querySelector('script[type=module]'), v = s && (s.src.match(/v=(\w{4})/) || [])[1], l = $('loading'), own = navigator.standalone || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches, d = '';
     try { d = window.__diag ? window.__diag() : 'main code not running yet'; } catch (x) { d = 'readout failed: ' + x.message; }
-    return (own ? 'App' : 'Browser') + (v ? ' ' + v : '') + ' · open ' + (performance.now() / 1000).toFixed(0) + ' s · ' + innerWidth + '×' + innerHeight + '@' + devicePixelRatio + (l && !l.hidden ? ' · LOADING: ' + $('loadmsg').textContent : '') + '\n' + d + (errs.length ? '\nErrors: ' + errs.join(' | ') : '');
+    return (own ? 'App' : 'Browser') + (v ? ' ' + v : '') + ' · open ' + (performance.now() / 1000).toFixed(0) + ' s · ' + innerWidth + '×' + innerHeight + '@' + devicePixelRatio + (window.__fresh ? ' · after a reset' : '') + (l && !l.hidden ? ' · LOADING: ' + $('loadmsg').textContent : '') + '\n' + d + (errs.length ? '\nErrors: ' + errs.join(' | ') : '');
+  }
+  // Reset: forgets everything kept to make later openings quick, then opens again as if for the first time. What you chose, and where you stand, stay.
+  try { window.__fresh = +sessionStorage.getItem('house-fresh') || 0; sessionStorage.removeItem('house-fresh'); } catch (x) { window.__fresh = 0; }
+  function within(p, ms) { return Promise.race([p, new Promise(function (ok) { setTimeout(ok, ms); })]).catch(function () { }); }
+  function forgetLight() { return new Promise(function (ok) { var q = indexedDB.open('house-light', 1); q.onupgradeneeded = function () { q.transaction.abort(); }; q.onerror = ok; q.onsuccess = function () { var t = q.result.transaction('surveys', 'readwrite'); t.objectStore('surveys').clear(); t.oncomplete = t.onerror = t.onabort = function () { q.result.close(); ok(); }; }; }); }
+  async function reset(b) {
+    b.disabled = true; b.textContent = 'Resetting…'; var there = false; try { there = await within(fetch('./', { method: 'HEAD', cache: 'no-store' }).then(function () { return true; }), 6000); } catch (x) { }
+    if (!there) { b.disabled = false; b.textContent = 'Needs a signal. Try again'; return; }
+    await within((async function () { var l = await navigator.serviceWorker.getRegistrations(); for (var i = 0; i < l.length; i++) await l[i].unregister(); })(), 3000);
+    await within((async function () { var l = await caches.keys(); for (var i = 0; i < l.length; i++) if (/^house-/.test(l[i])) await caches.delete(l[i]); })(), 3000);
+    await within((async function () { await forgetLight(); })(), 3000);
+    try { ['house-last', 'house-webgpu', 'house-sharpness', 'house-sharpness-gpu'].forEach(function (k) { localStorage.removeItem(k); }); localStorage.setItem(KEY, '1'); sessionStorage.setItem('house-fresh', 1 + Math.floor(Math.random() * 800)); } catch (x) { } location.reload();
   }
   function show(on) {
     clearInterval(timer); if (e) { e.remove(); e = null; } if (!on) return;
-    e = document.body.appendChild(document.createElement('div')); e.id = 'speedo'; e.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99;padding:6px 9px;border-radius:8px;background:#fff;color:#222;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere';
-    var go = function () { if (e) e.textContent = text(); }; go(); timer = setInterval(go, 500);
+    e = document.body.appendChild(document.createElement('div')); e.id = 'speedo'; e.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(68px + env(safe-area-inset-top,0px));z-index:99;padding:6px 9px;border-radius:8px;background:rgba(255,255,255,.88);color:#222;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere';
+    var s = e.appendChild(document.createElement('div')), b = e.appendChild(document.createElement('button')); b.type = 'button'; b.id = 'fresh'; b.textContent = 'Reset and open as if new'; b.style.cssText = 'pointer-events:auto;margin-top:6px;min-height:40px;padding:0 14px;font:600 13px/1.2 system-ui,sans-serif;color:#222;background:#eee;border:1px solid #bbb;border-radius:6px'; b.onclick = function () { reset(b); };
+    var go = function () { s.textContent = text(); }; go(); timer = setInterval(go, 500);
   }
   function flip() { var on = !e; try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (x) { } show(on); if (window.__closeSheet) window.__closeSheet(); }
   var quick = false; // the second tap onwards does nothing else, whatever has opened under the finger
@@ -166,5 +179,5 @@ try{var q=JSON.parse(localStorage.getItem("house-last"));if(q&&!location.hash&&(
   var on = /[?&]speed/.test(location.search); try { on = on || localStorage.getItem(KEY); } catch (x) { } if (on) show(true);
 })();
 </script>
-<script type="module" src="app.js?v=76d5acb9ea"></script>
+<script type="module" src="app.js?v=47f36f7eeb"></script>
 <script>'serviceWorker' in navigator && addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }))</script></body></html>
