@@ -77,7 +77,7 @@ body.bare #top{background:none;box-shadow:none;pointer-events:none}body.bare #to
 @media (display-mode:standalone),(display-mode:fullscreen){body.hand{bottom:auto;height:100vh}}
 body.bare #share{opacity:0!important;visibility:hidden}
 #toast{position:absolute;z-index:30;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));background:rgba(38,37,35,.92);color:#fff;border-radius:8px;padding:10px 16px;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#toast.on{opacity:1;visibility:visible}
-</style><link rel="modulepreload" href="app.js?v=772caeaa8b"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="modulepreload" href="app.js?v=2aa0d32305"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body data-mode="doll">
 <canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
 <button id="panelbtn" type="button" aria-expanded="false">Options</button>
@@ -137,5 +137,5 @@ window.tooOld = function () {
 window.addEventListener('error', function (e) { if (!window.__house && e.message && /SyntaxError/.test(e.message)) tooOld(); });
 </script><script nomodule>tooOld()</script>
 <div id="loading"><strong>House redesign walkthrough</strong><span id="loadmsg">Building the house</span><div><span id="bar"></span></div><small id="loadwhy" style="color:#6b675f;overflow-wrap:anywhere"></small></div>
-<script type="module" src="app.js?v=772caeaa8b"></script>
+<script type="module" src="app.js?v=2aa0d32305"></script>
 <script>'serviceWorker' in navigator && addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }))</script></body></html>
