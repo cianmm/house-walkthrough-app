@@ -77,7 +77,7 @@ body.bare #top{background:none;box-shadow:none;pointer-events:none}body.bare #to
 @media (display-mode:standalone),(display-mode:fullscreen){html{height:100vh;overflow:visible}body.hand{position:absolute;inset:0 0 auto;height:100vh;contain:paint}}
 body.bare #share{opacity:0!important;visibility:hidden}
 #toast{position:absolute;z-index:30;left:50%;top:calc(84px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:max-content;max-width:min(420px,calc(100% - 32px));background:rgba(38,37,35,.92);color:#fff;border-radius:8px;padding:10px 16px;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;pointer-events:none}#toast.on{opacity:1;visibility:visible}
-</style><link rel="modulepreload" href="app.js?v=7d3b018b39"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
+</style><link rel="modulepreload" href="app.js?v=76d5acb9ea"><link rel="preload" as="image" href="pine.jpg" crossorigin><meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="House"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body data-mode="doll">
 <canvas id="view" tabindex="0" aria-label="3D view of the house"></canvas>
 <button id="panelbtn" type="button" aria-expanded="false">Options</button>
@@ -139,5 +139,32 @@ window.addEventListener('error', function (e) { if (!window.__house && e.message
 <div id="loading"><strong>House redesign walkthrough</strong><span id="loadmsg">Building the house</span><div><span id="bar"></span></div><small id="loadwhy" style="color:#6b675f;overflow-wrap:anywhere"></small></div>
 <script>// the view you left is on show at once, while the real one is made ready behind it
 try{var q=JSON.parse(localStorage.getItem("house-last"));if(q&&!location.hash&&(q.a<1)===(innerWidth<innerHeight)){var l=document.getElementById("loading");l.style.backgroundImage="url("+q.i+")";l.className="back"}}catch(e){}</script>
-<script type="module" src="app.js?v=7d3b018b39"></script>
+<script>
+// How it is running, for a screenshot when something is wrong. Five quick taps on Options, or on the loading picture, show it or put it away; it stays on for the next openings. ?speed=1 does the same.
+// It stands apart from the rest of the code, so that it still works when that has failed or is stuck. main.js adds its part as __diag.
+(function () {
+  var KEY = 'house-readout', e = null, errs = [], taps = [], timer = 0, $ = function (i) { return document.getElementById(i); };
+  function err(m) { m = String(m).slice(0, 160); if (errs.indexOf(m) < 0) errs.push(m); if (errs.length > 3) errs.shift(); }
+  addEventListener('error', function (x) { if (x.message) err(x.message + (x.lineno ? ' at ' + x.lineno + ':' + x.colno : '')); else if (x.target && x.target.src) err('did not load: ' + x.target.src.split('/').pop().slice(0, 40)); }, true); addEventListener('unhandledrejection', function (x) { err(x.reason && x.reason.message || x.reason); });
+  function text() {
+    var s = document.querySelector('script[type=module]'), v = s && (s.src.match(/v=(\w{4})/) || [])[1], l = $('loading'), own = navigator.standalone || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches, d = '';
+    try { d = window.__diag ? window.__diag() : 'main code not running yet'; } catch (x) { d = 'readout failed: ' + x.message; }
+    return (own ? 'App' : 'Browser') + (v ? ' ' + v : '') + ' · open ' + (performance.now() / 1000).toFixed(0) + ' s · ' + innerWidth + '×' + innerHeight + '@' + devicePixelRatio + (l && !l.hidden ? ' · LOADING: ' + $('loadmsg').textContent : '') + '\n' + d + (errs.length ? '\nErrors: ' + errs.join(' | ') : '');
+  }
+  function show(on) {
+    clearInterval(timer); if (e) { e.remove(); e = null; } if (!on) return;
+    e = document.body.appendChild(document.createElement('div')); e.id = 'speedo'; e.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:99;padding:6px 9px;border-radius:8px;background:#fff;color:#222;font:11px/1.4 ui-monospace,monospace;pointer-events:none;white-space:pre-wrap;overflow-wrap:anywhere';
+    var go = function () { if (e) e.textContent = text(); }; go(); timer = setInterval(go, 500);
+  }
+  function flip() { var on = !e; try { on ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (x) { } show(on); if (window.__closeSheet) window.__closeSheet(); }
+  var quick = false; // the second tap onwards does nothing else, whatever has opened under the finger
+  addEventListener('pointerdown', function (x) {
+    var n = x.timeStamp, a = taps[0], l = $('loading'), gap = taps.length ? n - taps[taps.length - 1].t : 1e9, q = gap < 750 && Math.hypot(x.clientX - a.x, x.clientY - a.y) < 50; quick = q && (gap < 350 || taps.length > 1);
+    if (!q) taps = []; if (q || l && !l.hidden || x.target.closest && x.target.closest('#panelbtn')) taps.push({ t: n, x: x.clientX, y: x.clientY }); if (taps.length === 5) { taps = []; flip(); }
+  }, true);
+  addEventListener('click', function (x) { if (quick && x.detail) { x.preventDefault(); x.stopImmediatePropagation(); } }, true);
+  var on = /[?&]speed/.test(location.search); try { on = on || localStorage.getItem(KEY); } catch (x) { } if (on) show(true);
+})();
+</script>
+<script type="module" src="app.js?v=76d5acb9ea"></script>
 <script>'serviceWorker' in navigator && addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => { }))</script></body></html>
