@@ -1,6 +1,6 @@
 # House redesign walkthrough
 
-**[Open the walkthrough](https://cianmm.github.io/house-walkthrough-app/)**
+**[Open the walkthrough](https://walkthrough.cian.house/)**
 
 A 3D model of a house that you can look down into or walk around, as it is now and redesigned. It works on computers, phones and tablets.
 
